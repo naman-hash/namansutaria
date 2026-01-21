@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 
@@ -22,8 +22,8 @@ class Todo(db.Model):
 @app.route('/', methods=['GET', 'POST'])
 def hello_world():
     if request.method=='POST':
-        title = request.form['title']
-        desc = request.form['desc']
+        title = request.form.get['title']   
+        desc = request.form.get['desc']
         todo = Todo(title=title, desc=desc)
         db.session.add(todo)
         db.session.commit()
